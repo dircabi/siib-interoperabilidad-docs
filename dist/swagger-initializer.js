@@ -13,7 +13,10 @@ window.onload = function() {
     plugins: [
       SwaggerUIBundle.plugins.DownloadUrl
     ],
-    layout: "StandaloneLayout"
+    layout: "StandaloneLayout",
+    supportedSubmitMethods: ["get", "post", "put", "delete", "path"],
+    showExtensions: true,
+    showCommonExtensions: true
   });
 
   //</editor-fold>
