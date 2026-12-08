@@ -9,15 +9,21 @@
     <link rel="icon" type="image/png" href="dist/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="dist/favicon-16x16.png" sizes="16x16" />
     <style>
-      /* Ocultar solo el selector de servidores (el desplegable gris) */
+      /* 1. Ocultar el selector de servidores (dropdown gris) */
       .swagger-ui .scheme-container .servers {
         display: none !important;
       }
-      /* Ajustar el padding de la barra para que no quede un espacio vacío enorme */
+      
+      /* 2. Hacer transparente la barra del servidor para que el botón Authorize se vea limpio */
       .swagger-ui .scheme-container {
         padding: 10px 0 !important;
         background: transparent !important;
         box-shadow: none !important;
+      }
+
+      /* 3. Ocultar el texto "swagger.json" debajo del título */
+      .swagger-ui .info .base-url {
+        display: none !important;
       }
     </style>
   </head>
