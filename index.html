@@ -9,9 +9,15 @@
     <link rel="icon" type="image/png" href="dist/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="dist/favicon-16x16.png" sizes="16x16" />
     <style>
-      /* Oculta la barra gris de selección de servidores */
-      .swagger-ui .scheme-container {
+      /* Ocultar solo el selector de servidores (el desplegable gris) */
+      .swagger-ui .scheme-container .servers {
         display: none !important;
+      }
+      /* Ajustar el padding de la barra para que no quede un espacio vacío enorme */
+      .swagger-ui .scheme-container {
+        padding: 10px 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
       }
     </style>
   </head>
