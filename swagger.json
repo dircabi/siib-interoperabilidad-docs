@@ -38,7 +38,38 @@
       "name": "Inmuebles",
       "description": "Consulta de bienes inmuebles (casas, terrenos, edificios)"
     },
-    { "name": "Vehiculos", "description": "Consulta de vehículos" }
+    { "name": "Vehiculos", "description": "Consulta de vehículos" },
+    {
+      "name": "Dinero y Valores",
+      "description": "Consulta de dinero en efectivo, cuentas bancarias y valores"
+    },
+    {
+      "name": "Aeronaves",
+      "description": "Consulta de aeronaves (aviones, helicópteros, etc.)"
+    },
+    {
+      "name": "Sustancias Controladas",
+      "description": "Consulta de sustancias controladas (marihuana, cocaína, etc.)"
+    },
+    {
+      "name": "Semovientes",
+      "description": "Consulta de animales (vacas, caballos, etc.)"
+    },
+    { "name": "Joyas", "description": "Consulta de bienes joyas" },
+    { "name": "Consumibles", "description": "Consulta de bienes consumibles" },
+    {
+      "name": "Embarcaciones",
+      "description": "Consulta de embarcaciones (lanchas, yates, etc.)"
+    },
+    {
+      "name": "Obras de Arte",
+      "description": "Consulta de obras de arte o piezas arqueológicas"
+    },
+    {
+      "name": "Equipos Electronicos",
+      "description": "Consulta de celulares, computadoras y accesorios"
+    },
+    { "name": "Otros Bienes", "description": "Consulta de bienes joyas" }
   ],
   "paths": {
     "/interop/v1/auth/refresh": {
@@ -187,6 +218,45 @@
         }
       }
     },
+    "/interop/v1/assets/jewels/detailed": {
+      "get": {
+        "summary": "Busca joyas e incluye datos del caso (expediente)",
+        "description": "Permite buscar joyas por material, tipo, pureza y color, y devuelve los datos del caso asociado.",
+        "tags": ["Joyas"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "material",
+            "schema": { "type": "string" },
+            "description": "Material de la joya (ej. ORO, PLATA)"
+          },
+          {
+            "in": "query",
+            "name": "tipo",
+            "schema": { "type": "string" },
+            "description": "Tipo de joya (ej. COLLARES, CADENAS, PULSERAS)"
+          },
+          {
+            "in": "query",
+            "name": "pureza",
+            "schema": { "type": "string" },
+            "description": "Pureza (ej. 18, 14)"
+          },
+          {
+            "in": "query",
+            "name": "color",
+            "schema": { "type": "string" },
+            "description": "Color (ej. DORADO, PLATA)"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de joyas con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
     "/interop/v1/assets/immovables/detailed": {
       "get": {
         "summary": "Busca inmuebles e incluye datos del caso (expediente)",
@@ -291,6 +361,62 @@
         }
       }
     },
+    "/interop/v1/assets/vehicles/detailed": {
+      "get": {
+        "summary": "Busca vehículos e incluye datos del caso (expediente)",
+        "description": "Permite buscar vehículos por clase, marca, modelo, placa, chasis, motor o color, y devuelve también el expediente y número de caso FELCN.",
+        "tags": ["Vehiculos"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "clase",
+            "schema": { "type": "string" },
+            "description": "Clase de vehículo (VAGONETA, SEDAN, CAMIONETA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "marca",
+            "schema": { "type": "string" },
+            "description": "Marca (MITSUBISHI, TOYOTA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "modelo",
+            "schema": { "type": "string" },
+            "description": "Modelo o año (1996, 2015, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "placa_control",
+            "schema": { "type": "string" },
+            "description": "Placa de control (ej. 1441-XKF)"
+          },
+          {
+            "in": "query",
+            "name": "numero_chasis_vin",
+            "schema": { "type": "string" },
+            "description": "Número de chasis o VIN"
+          },
+          {
+            "in": "query",
+            "name": "numero_motor",
+            "schema": { "type": "string" },
+            "description": "Número de motor"
+          },
+          {
+            "in": "query",
+            "name": "color",
+            "schema": { "type": "string" },
+            "description": "Color del vehículo (VERDE, ROJO, etc.)"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de vehículos con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" }
+        }
+      }
+    },
     "/interop/v1/assets/vehicles/classes": {
       "get": {
         "summary": "Obtiene el catálogo de clases de vehículos",
@@ -312,6 +438,424 @@
         "responses": {
           "200": { "description": "Lista de marcas de vehículos" },
           "401": { "description": "Token Hijo faltante o inválido" }
+        }
+      }
+    },
+    "/interop/v1/assets/money-values/detailed": {
+      "get": {
+        "summary": "Busca dinero y valores e incluye datos del caso (expediente)",
+        "description": "Permite buscar por número de boleta, cuenta, entidad o monto, y devuelve los datos del caso asociado.",
+        "tags": ["Dinero y Valores"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "numero_boleta",
+            "schema": { "type": "string" },
+            "description": "Número de boleta de depósito"
+          },
+          {
+            "in": "query",
+            "name": "numero_cuenta",
+            "schema": { "type": "string" },
+            "description": "Número de cuenta bancaria"
+          },
+          {
+            "in": "query",
+            "name": "nombre_entidad",
+            "schema": { "type": "string" },
+            "description": "Nombre del banco o entidad (ej. BANCO UNIÓN)"
+          },
+          {
+            "in": "query",
+            "name": "monto_depositado",
+            "schema": { "type": "string" },
+            "description": "Monto depositado (ej. 1500.50)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de registros de dinero y valores con datos del caso"
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/aircrafts/detailed": {
+      "get": {
+        "summary": "Busca aeronaves e incluye datos del caso (expediente)",
+        "description": "Permite buscar aeronaves por tipo, fabricante, categoría, modelo, color, serie, matrícula o número de puertas, y devuelve los datos del caso asociado.",
+        "tags": ["Aeronaves"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo_aeronave",
+            "schema": { "type": "string" },
+            "description": "Tipo de aeronave (AVIÓN, HELICÓPTERO, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "fabricante",
+            "schema": { "type": "string" },
+            "description": "Fabricante (CESSNA, BOEING, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "categoria",
+            "schema": { "type": "string" },
+            "description": "Categoría de la aeronave"
+          },
+          {
+            "in": "query",
+            "name": "modelo",
+            "schema": { "type": "string" },
+            "description": "Modelo de la aeronave"
+          },
+          {
+            "in": "query",
+            "name": "color",
+            "schema": { "type": "string" },
+            "description": "Color de la aeronave"
+          },
+          {
+            "in": "query",
+            "name": "numero_serie",
+            "schema": { "type": "string" },
+            "description": "Número de serie"
+          },
+          {
+            "in": "query",
+            "name": "matricula",
+            "schema": { "type": "string" },
+            "description": "Matrícula de la aeronave"
+          },
+          {
+            "in": "query",
+            "name": "numero_puertas",
+            "schema": { "type": "string" },
+            "description": "Número de puertas"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de aeronaves con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/controlled-substances/detailed": {
+      "get": {
+        "summary": "Busca sustancias controladas e incluye datos del caso (expediente)",
+        "description": "Permite buscar sustancias por tipo de contenedor, tamaño, cantidad, unidad, estado o marca, y devuelve los datos del caso asociado.",
+        "tags": ["Sustancias Controladas"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo_contenedor",
+            "schema": { "type": "string" },
+            "description": "Tipo de contenedor (BOLSA, CAJA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "tamanio_contenedor",
+            "schema": { "type": "string" },
+            "description": "Tamaño del contenedor (GRANDE, MEDIANO, PEQUEÑO)"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad de sustancia"
+          },
+          {
+            "in": "query",
+            "name": "unidad_medida",
+            "schema": { "type": "string" },
+            "description": "Unidad de medida (KG, GRAMOS, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "estado_sustancia",
+            "schema": { "type": "string" },
+            "description": "Estado de la sustancia (LÍQUIDO, SÓLIDO, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "marca",
+            "schema": { "type": "string" },
+            "description": "Marca de la sustancia"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de sustancias controladas con datos del caso"
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/livestock/detailed": {
+      "get": {
+        "summary": "Busca semovientes e incluye datos del caso (expediente)",
+        "description": "Permite buscar semovientes por clase y cantidad, y devuelve los datos del caso asociado.",
+        "tags": ["Semovientes"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "clase",
+            "schema": { "type": "string" },
+            "description": "Clase de semoviente (VACA, TORO, CABALLO, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad de semovientes"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de semovientes con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/consumables/detailed": {
+      "get": {
+        "summary": "Busca consumibles e incluye datos del caso (expediente)",
+        "description": "Permite buscar consumibles por tipo, tamaño, estado, unidad, marca o cantidad, y devuelve los datos del caso asociado.",
+        "tags": ["Consumibles"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "nombre_consumible",
+            "schema": { "type": "string" },
+            "description": "Tipo/Nombre del consumible"
+          },
+          {
+            "in": "query",
+            "name": "tamanio_contenedor",
+            "schema": { "type": "string" },
+            "description": "Tamaño del contenedor"
+          },
+          {
+            "in": "query",
+            "name": "estado_consumible",
+            "schema": { "type": "string" },
+            "description": "Estado del consumible"
+          },
+          {
+            "in": "query",
+            "name": "unidad_medida",
+            "schema": { "type": "string" },
+            "description": "Unidad de medida (KG, LITROS, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "marca",
+            "schema": { "type": "string" },
+            "description": "Marca del consumible"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de consumibles con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/boats/detailed": {
+      "get": {
+        "summary": "Busca embarcaciones e incluye datos del caso (expediente)",
+        "description": "Permite buscar embarcaciones por tipo, categoría, fabricante, modelo o número de serie, y devuelve los datos del caso asociado.",
+        "tags": ["Embarcaciones"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "schema": { "type": "string" },
+            "description": "Tipo de embarcación (LANCHA, YATE, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "categoria",
+            "schema": { "type": "string" },
+            "description": "Categoría de la embarcación"
+          },
+          {
+            "in": "query",
+            "name": "fabricante",
+            "schema": { "type": "string" },
+            "description": "Fabricante (YAMAHA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "modelo",
+            "schema": { "type": "string" },
+            "description": "Modelo de la embarcación"
+          },
+          {
+            "in": "query",
+            "name": "numero_serie",
+            "schema": { "type": "string" },
+            "description": "Número de serie"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de embarcaciones con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/artworks/detailed": {
+      "get": {
+        "summary": "Busca obras de arte o piezas arqueológicas e incluye datos del caso (expediente)",
+        "description": "Permite buscar por tipo y cantidad, y devuelve los datos del caso asociado.",
+        "tags": ["Obras de Arte"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "schema": { "type": "string" },
+            "description": "Tipo de obra o pieza (PINTURA, ESCULTURA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad de piezas"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de obras de arte con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/electronics/cellphones/detailed": {
+      "get": {
+        "summary": "Busca celulares e incluye datos del caso (expediente)",
+        "description": "Permite buscar celulares por color, marca, modelo o IMEI, y devuelve los datos del caso asociado.",
+        "tags": ["Equipos Electronicos"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "color",
+            "schema": { "type": "string" },
+            "description": "Color del celular"
+          },
+          {
+            "in": "query",
+            "name": "marca",
+            "schema": { "type": "string" },
+            "description": "Marca del celular (SAMSUNG, XIAOMI, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "modelo",
+            "schema": { "type": "string" },
+            "description": "Modelo del celular"
+          },
+          {
+            "in": "query",
+            "name": "numero_imei",
+            "schema": { "type": "string" },
+            "description": "Número de IMEI o ESN"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de celulares con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/electronics/computers/detailed": {
+      "get": {
+        "summary": "Busca computadoras (laptops) e incluye datos del caso (expediente)",
+        "description": "Permite buscar computadoras por sistema operativo, modelo, número de serie o color, y devuelve los datos del caso asociado.",
+        "tags": ["Equipos Electronicos"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "sistema_operativo",
+            "schema": { "type": "string" },
+            "description": "Sistema Operativo (WINDOWS, MACOS, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "modelo",
+            "schema": { "type": "string" },
+            "description": "Modelo de la computadora"
+          },
+          {
+            "in": "query",
+            "name": "numero_serie",
+            "schema": { "type": "string" },
+            "description": "Número de serie"
+          },
+          {
+            "in": "query",
+            "name": "color",
+            "schema": { "type": "string" },
+            "description": "Color de la computadora"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de computadoras con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/electronics/accessories/detailed": {
+      "get": {
+        "summary": "Busca accesorios e incluye datos del caso (expediente)",
+        "description": "Permite buscar accesorios por tipo, cantidad o número de serie, y devuelve los datos del caso asociado.",
+        "tags": ["Equipos Electronicos"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "schema": { "type": "string" },
+            "description": "Tipo de accesorio (CARGADOR, MOUSE, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad de accesorios"
+          },
+          {
+            "in": "query",
+            "name": "numero_serie",
+            "schema": { "type": "string" },
+            "description": "Número de serie del accesorio"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de accesorios con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
         }
       }
     }
