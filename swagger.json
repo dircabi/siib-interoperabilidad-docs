@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://albuquerque-peer-provides-sponsors.trycloudflare.com",
+      "url": " https://purchasing-coordinated-edgar-persian.trycloudflare.com",
       "description": "Servidor de pruebas (Túnel Cloudflare)"
     }
   ],
@@ -231,6 +231,66 @@
         }
       }
     },
+    "/interop/v1/assets/immovables/types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de inmuebles",
+        "description": "Devuelve la lista de tipos de inmuebles disponibles en el SIIB (CASA, TERRENO, EDIFICIO, etc.).",
+        "tags": ["Inmuebles"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de inmuebles",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_inmueble": {
+                        "type": "string",
+                        "example": "EDIFICIO"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/immovables/construction-types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de construcción",
+        "description": "Devuelve la lista de tipos de construcción disponibles en el SIIB (ANTIGUA, MODERNA, PRECARIA, etc.).",
+        "tags": ["Inmuebles"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de construcción",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "nombre": { "type": "string", "example": "MODERNA" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
     "/interop/v1/assets/vehicles/classes": {
       "get": {
         "summary": "Obtiene el catálogo de clases de vehículos",
@@ -251,62 +311,6 @@
         "security": [{ "bearerAuth": [] }],
         "responses": {
           "200": { "description": "Lista de marcas de vehículos" },
-          "401": { "description": "Token Hijo faltante o inválido" }
-        }
-      }
-    },
-    "/interop/v1/assets/vehicles/detailed": {
-      "get": {
-        "summary": "Busca vehículos e incluye datos del caso (expediente)",
-        "description": "Permite buscar vehículos por clase, marca, modelo, placa, chasis, motor o color, y devuelve también el expediente y número de caso FELCN.",
-        "tags": ["Vehiculos"],
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "clase",
-            "schema": { "type": "string" },
-            "description": "Clase de vehículo (VAGONETA, SEDAN, CAMIONETA, etc.)"
-          },
-          {
-            "in": "query",
-            "name": "marca",
-            "schema": { "type": "string" },
-            "description": "Marca (MITSUBISHI, TOYOTA, etc.)"
-          },
-          {
-            "in": "query",
-            "name": "modelo",
-            "schema": { "type": "string" },
-            "description": "Modelo o año (1996, 2015, etc.)"
-          },
-          {
-            "in": "query",
-            "name": "placa_control",
-            "schema": { "type": "string" },
-            "description": "Placa de control (ej. 1441-XKF)"
-          },
-          {
-            "in": "query",
-            "name": "numero_chasis_vin",
-            "schema": { "type": "string" },
-            "description": "Número de chasis o VIN"
-          },
-          {
-            "in": "query",
-            "name": "numero_motor",
-            "schema": { "type": "string" },
-            "description": "Número de motor"
-          },
-          {
-            "in": "query",
-            "name": "color",
-            "schema": { "type": "string" },
-            "description": "Color del vehículo (VERDE, ROJO, etc.)"
-          }
-        ],
-        "responses": {
-          "200": { "description": "Lista de vehículos con datos del caso" },
           "401": { "description": "Token Hijo faltante o inválido" }
         }
       }
