@@ -27,13 +27,18 @@
       "description": "Emisión y renovación de tokens (Token Padre → Token Hijo)"
     },
     {
-      "name": "Assets",
-      "description": "Consulta de bienes del SIIB"
+      "name": "Tipos",
+      "description": "Catálogo de tipos de bienes (Inmuebles, Vehículos, Joyas, etc.)"
     },
     {
-      "name": "Cases",
-      "description": "Consulta de casos/instancias del SIIB"
-    }
+      "name": "Busqueda Unificada",
+      "description": "Búsqueda unificada y consultas generales"
+    },
+    {
+      "name": "Inmuebles",
+      "description": "Consulta de bienes inmuebles (casas, terrenos, edificios)"
+    },
+    { "name": "Vehiculos", "description": "Consulta de vehículos" }
   ],
   "paths": {
     "/interop/v1/auth/refresh": {
@@ -59,15 +64,9 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "Token Hijo y nuevo Token Padre"
-          },
-          "400": {
-            "description": "Falta refreshToken"
-          },
-          "401": {
-            "description": "Token Padre inválido o expirado"
-          }
+          "200": { "description": "Token Hijo y nuevo Token Padre" },
+          "400": { "description": "Falta refreshToken" },
+          "401": { "description": "Token Padre inválido o expirado" }
         }
       }
     },
@@ -84,19 +83,14 @@
                 "type": "object",
                 "required": ["institutionId", "institutionName", "scopes"],
                 "properties": {
-                  "institutionId": {
-                    "type": "string",
-                    "example": "TSJ"
-                  },
+                  "institutionId": { "type": "string", "example": "TSJ" },
                   "institutionName": {
                     "type": "string",
                     "example": "Tribunal Supremo de Justicia"
                   },
                   "scopes": {
                     "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
+                    "items": { "type": "string" },
                     "example": ["assets:read", "cases:read"]
                   }
                 }
@@ -105,12 +99,8 @@
           }
         },
         "responses": {
-          "200": {
-            "description": "Token Padre generado"
-          },
-          "404": {
-            "description": "No disponible en producción"
-          }
+          "200": { "description": "Token Padre generado" },
+          "404": { "description": "No disponible en producción" }
         }
       }
     },
@@ -118,12 +108,8 @@
       "get": {
         "summary": "Obtiene el catálogo de tipos de bienes",
         "description": "Devuelve la lista de tipos de bienes disponibles en el SIIB (Vehículos, Inmuebles, Joyas, etc.).",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
+        "tags": ["Tipos"],
+        "security": [{ "bearerAuth": [] }],
         "responses": {
           "200": {
             "description": "Lista de tipos de bienes",
@@ -134,10 +120,7 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "id": {
-                        "type": "integer",
-                        "example": 1
-                      },
+                      "id": { "type": "integer", "example": 1 },
                       "nombre_bien": {
                         "type": "string",
                         "example": "INMUEBLES"
@@ -148,157 +131,59 @@
               }
             }
           },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
+          "401": { "description": "Token Hijo faltante o inválido" }
         }
       }
     },
-    "/interop/v1/assets/jewels/detailed": {
-      "get": {
-        "summary": "Busca joyas e incluye datos del caso (expediente)",
-        "description": "Permite buscar joyas y devuelve también el expediente (file) y número de caso FELCN al que pertenecen.",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "material",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Material de la joya (ej. ORO, PLATA)"
-          },
-          {
-            "in": "query",
-            "name": "tipo",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Tipo de joya (ej. COLLARES, CADENAS, PULSERAS)"
-          },
-          {
-            "in": "query",
-            "name": "pureza",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Pureza (ej. 18, 14)"
-          },
-          {
-            "in": "query",
-            "name": "color",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Color (ej. DORADO, PLATA)"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Lista de joyas con datos del caso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
+    "/interop/v1/assets/search": {
+      "post": {
+        "summary": "Búsqueda unificada de bienes",
+        "description": "Permite buscar cualquier tipo de bien enviando un JSON con los parámetros correspondientes.",
+        "tags": ["Busqueda Unificada"],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id_tipo_bien", "parametros"],
+                "properties": {
+                  "id_tipo_bien": {
+                    "type": "integer",
+                    "description": "ID del tipo de bien a buscar:\n- 1: Inmuebles\n- 2: Vehículos\n",
+                    "example": 2
+                  },
+                  "parametros": {
                     "type": "object",
-                    "additionalProperties": true
+                    "description": "Los parámetros varían según el tipo de bien.\n- Para **vehiculos (2)**: clase, marca, modelo, placa_control, numero_chasis_vin, numero_motor, color.\n- Para **inmuebles (1)**: matricula, medidor_agua, medidor_gas, tipo_inmueble, ubicacion.\n",
+                    "example": {
+                      "placa_control": "1441-XKF",
+                      "marca": "MITSUBISHI"
+                    }
                   }
                 }
               }
             }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "502": {
-            "description": "SIIB no disponible"
           }
-        }
-      }
-    },
-    "/interop/v1/assets/jewels": {
-      "get": {
-        "summary": "Busca joyas por parámetros",
-        "description": "Permite buscar joyas filtrando por material, tipo, pureza y color.",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "query",
-            "name": "material",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Material de la joya (ej. ORO, PLATA)"
-          },
-          {
-            "in": "query",
-            "name": "tipo",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Tipo de joya (ej. COLLARES, CADENAS, PULSERAS)"
-          },
-          {
-            "in": "query",
-            "name": "pureza",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Pureza (ej. 18, 14)"
-          },
-          {
-            "in": "query",
-            "name": "color",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Color (ej. DORADO, PLATA)"
-          }
-        ],
+        },
         "responses": {
           "200": {
-            "description": "Lista de joyas encontradas",
+            "description": "Lista de bienes encontrados",
             "content": {
               "application/json": {
                 "schema": {
                   "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
+                  "items": { "type": "object", "additionalProperties": true }
                 }
               }
             }
           },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
+          "400": {
+            "description": "Datos inválidos o tipo de bien no soportado"
           },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
         }
       }
     },
@@ -306,78 +191,67 @@
       "get": {
         "summary": "Busca inmuebles e incluye datos del caso (expediente)",
         "description": "Permite buscar inmuebles por matrícula, medidores, tipo o ubicación, y devuelve también el expediente y número de caso FELCN.",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
+        "tags": ["Inmuebles"],
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "query",
             "name": "matricula",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Número de folio o partida de matrícula"
           },
           {
             "in": "query",
             "name": "medidor_agua",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Número de medidor de agua"
           },
           {
             "in": "query",
             "name": "medidor_gas",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Número de medidor de gas"
           },
           {
             "in": "query",
             "name": "tipo_inmueble",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Tipo de inmueble (CASA, TERRENO, EDIFICIO, etc.)"
           },
           {
             "in": "query",
             "name": "ubicacion",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Ciudad, provincia, zona, calle o barrio"
           }
         ],
         "responses": {
-          "200": {
-            "description": "Lista de inmuebles con datos del caso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
+          "200": { "description": "Lista de inmuebles con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" }
+        }
+      }
+    },
+    "/interop/v1/assets/vehicles/classes": {
+      "get": {
+        "summary": "Obtiene el catálogo de clases de vehículos",
+        "description": "Devuelve la lista de clases de vehículos disponibles en el SIIB (VAGONETA, SEDAN, CAMIONETA, etc.).",
+        "tags": ["Vehiculos"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de clases de vehículos" },
+          "401": { "description": "Token Hijo faltante o inválido" }
+        }
+      }
+    },
+    "/interop/v1/assets/vehicles/brands": {
+      "get": {
+        "summary": "Obtiene el catálogo de marcas de vehículos",
+        "description": "Devuelve la lista de marcas de vehículos registradas en el SIIB (MITSUBISHI, TOYOTA, etc.).",
+        "tags": ["Vehiculos"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Lista de marcas de vehículos" },
+          "401": { "description": "Token Hijo faltante o inválido" }
         }
       }
     },
@@ -385,324 +259,55 @@
       "get": {
         "summary": "Busca vehículos e incluye datos del caso (expediente)",
         "description": "Permite buscar vehículos por clase, marca, modelo, placa, chasis, motor o color, y devuelve también el expediente y número de caso FELCN.",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
+        "tags": ["Vehiculos"],
+        "security": [{ "bearerAuth": [] }],
         "parameters": [
           {
             "in": "query",
             "name": "clase",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Clase de vehículo (VAGONETA, SEDAN, CAMIONETA, etc.)"
           },
           {
             "in": "query",
             "name": "marca",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Marca (MITSUBISHI, TOYOTA, etc.)"
           },
           {
             "in": "query",
             "name": "modelo",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Modelo o año (1996, 2015, etc.)"
           },
           {
             "in": "query",
             "name": "placa_control",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Placa de control (ej. 1441-XKF)"
           },
           {
             "in": "query",
             "name": "numero_chasis_vin",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Número de chasis o VIN"
           },
           {
             "in": "query",
             "name": "numero_motor",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Número de motor"
           },
           {
             "in": "query",
             "name": "color",
-            "schema": {
-              "type": "string"
-            },
+            "schema": { "type": "string" },
             "description": "Color del vehículo (VERDE, ROJO, etc.)"
           }
         ],
         "responses": {
-          "200": {
-            "description": "Lista de vehículos con datos del caso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
-        }
-      }
-    },
-    "/interop/v1/assets/{id}/images": {
-      "get": {
-        "summary": "Obtiene las imágenes de un bien",
-        "description": "Devuelve las imágenes asociadas al bien (equivalente a /property/propertyImages/:id_bien_registro del SIIB).",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "ID del bien en el SIIB",
-            "example": "1"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Lista de imágenes del bien",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)"
-          },
-          "404": {
-            "description": "Bien no encontrado en el SIIB"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
-        }
-      }
-    },
-    "/interop/v1/assets/{id}": {
-      "get": {
-        "summary": "Obtiene el detalle consolidado de un bien",
-        "description": "Devuelve toda la información del bien en un solo objeto JSON (equivalente a /property/property/:id del SIIB).\nIncluye datos del bien, piezas/partes, valoración, estado y demás grupos de información según el tipo de bien.\n",
-        "tags": ["Assets"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "ID del bien en el SIIB (id_bien_registro)",
-            "example": "1"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Detalle consolidado del bien",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string",
-                      "example": "MISSING_ACCESS_TOKEN"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere assets:read)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "error": {
-                      "type": "string",
-                      "example": "INSUFFICIENT_SCOPE"
-                    },
-                    "required": {
-                      "type": "string",
-                      "example": "assets:read"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Bien no encontrado en el SIIB"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
-        }
-      }
-    },
-    "/interop/v1/cases/{id}/properties": {
-      "get": {
-        "summary": "Lista los bienes asociados a un caso",
-        "description": "Devuelve los bienes vinculados al caso/instancia (equivalente a /instance/instanceProperties/:id del SIIB).",
-        "tags": ["Cases"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "7"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Lista de bienes del caso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "additionalProperties": true
-                  }
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere cases:read)"
-          },
-          "404": {
-            "description": "Caso no encontrado"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
-        }
-      }
-    },
-    "/interop/v1/cases/{id}": {
-      "get": {
-        "summary": "Obtiene un caso por ID",
-        "description": "Devuelve los datos del caso/instancia (equivalente a /instance/instance/:id del SIIB).",
-        "tags": ["Cases"],
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "parameters": [
-          {
-            "in": "path",
-            "name": "id",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "7"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Datos del caso",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Token Hijo faltante o inválido"
-          },
-          "403": {
-            "description": "Scope insuficiente (se requiere cases:read)"
-          },
-          "404": {
-            "description": "Caso no encontrado"
-          },
-          "502": {
-            "description": "SIIB no disponible"
-          }
+          "200": { "description": "Lista de vehículos con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" }
         }
       }
     }
