@@ -5,7 +5,7 @@
     "version": "1.0.0",
     "description": "Prueba interoperabilidad SIIB instituciones"
   },
-  "servers": [
+    "servers": [
     {
       "url": " https://purchasing-coordinated-edgar-persian.trycloudflare.com",
       "description": "Servidor de pruebas (Túnel Cloudflare)"
@@ -252,6 +252,35 @@
         ],
         "responses": {
           "200": { "description": "Lista de joyas con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/jewels/types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de joyas",
+        "description": "Devuelve la lista de tipos de joyas disponibles en el SIIB (COLLARES, CADENAS, PULSERAS, etc.).",
+        "tags": ["Joyas"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de joyas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_joya": { "type": "string", "example": "COLLARES" }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": { "description": "Token Hijo faltante o inválido" },
           "502": { "description": "SIIB no disponible" }
         }
@@ -598,6 +627,70 @@
         }
       }
     },
+    "/interop/v1/assets/controlled-substances/types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de sustancias controladas",
+        "description": "Devuelve la lista de tipos de sustancias disponibles en el SIIB (Marihuana, Cocaína, etc.).",
+        "tags": ["Sustancias Controladas"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de sustancias",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_sustancia": {
+                        "type": "string",
+                        "example": "MARIHUANA"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/controlled-substances/containers": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de contenedores de sustancias",
+        "description": "Devuelve la lista de tipos de contenedores disponibles en el SIIB (BOLSA, CAJA, etc.).",
+        "tags": ["Sustancias Controladas"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de contenedores",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_contenedor": {
+                        "type": "string",
+                        "example": "BOLSA"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
     "/interop/v1/assets/livestock/detailed": {
       "get": {
         "summary": "Busca semovientes e incluye datos del caso (expediente)",
@@ -620,6 +713,38 @@
         ],
         "responses": {
           "200": { "description": "Lista de semovientes con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/livestock/types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de semovientes",
+        "description": "Devuelve la lista de clases de animales disponibles en el SIIB (VACA, TORO, CABALLO, etc.).",
+        "tags": ["Semovientes"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de semovientes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_semoviente": {
+                        "type": "string",
+                        "example": "VACA"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": { "description": "Token Hijo faltante o inválido" },
           "502": { "description": "SIIB no disponible" }
         }
@@ -748,6 +873,38 @@
         }
       }
     },
+    "/interop/v1/assets/artworks/types": {
+      "get": {
+        "summary": "Obtiene el catálogo de tipos de obras de arte",
+        "description": "Devuelve la lista de tipos de obras o piezas disponibles en el SIIB (PINTURA, ESCULTURA, etc.).",
+        "tags": ["Obras de Arte"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de tipos de obras de arte",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": { "type": "integer", "example": 1 },
+                      "nombre_obra_pieza": {
+                        "type": "string",
+                        "example": "PINTURA"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
     "/interop/v1/assets/electronics/cellphones/detailed": {
       "get": {
         "summary": "Busca celulares e incluye datos del caso (expediente)",
@@ -854,6 +1011,67 @@
         ],
         "responses": {
           "200": { "description": "Lista de accesorios con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/other-properties/detailed": {
+      "get": {
+        "summary": "Busca otros bienes e incluye datos del caso (expediente)",
+        "description": "Permite buscar otros bienes por tipo/descripción o cantidad, y devuelve los datos del caso asociado.",
+        "tags": ["Otros Bienes"],
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "tipo",
+            "schema": { "type": "string" },
+            "description": "Tipo o descripción del bien (MADERA, HERRAMIENTA, etc.)"
+          },
+          {
+            "in": "query",
+            "name": "descripcion",
+            "schema": { "type": "string" },
+            "description": "Descripción detallada del bien"
+          },
+          {
+            "in": "query",
+            "name": "cantidad",
+            "schema": { "type": "string" },
+            "description": "Cantidad del bien"
+          }
+        ],
+        "responses": {
+          "200": { "description": "Lista de otros bienes con datos del caso" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/aircrafts/brands": {
+      "get": {
+        "summary": "Obtiene el catálogo de fabricantes de aeronaves",
+        "description": "Devuelve la lista de fabricantes de aeronaves registrados en el SIIB (CESSNA, PIPER, ROBINSON, etc.).",
+        "tags": ["Aeronaves"],
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Lista de fabricantes de aeronaves",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fabricante": { "type": "string", "example": "CESSNA" }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "401": { "description": "Token Hijo faltante o inválido" },
           "502": { "description": "SIIB no disponible" }
         }
