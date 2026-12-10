@@ -5,12 +5,14 @@
     "version": "1.0.0",
     "description": "Prueba interoperabilidad SIIB instituciones"
   },
+
     "servers": [
     {
       "url": " https://purchasing-coordinated-edgar-persian.trycloudflare.com",
       "description": "Servidor de pruebas (Túnel Cloudflare)"
     }
   ],
+  
   "components": {
     "securitySchemes": {
       "bearerAuth": {
