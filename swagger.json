@@ -5,14 +5,9 @@
     "version": "1.0.0",
     "description": "Prueba interoperabilidad SIIB instituciones"
   },
-
-    "servers": [
-    {
-      "url": " https://purchasing-coordinated-edgar-persian.trycloudflare.com",
-      "description": "Servidor de pruebas (Túnel Cloudflare)"
-    }
+  "servers": [
+    { "url": "https://gratuity-compactly-saddling.ngrok-free.dev/", "description": "Desarrollo local" }
   ],
-  
   "components": {
     "securitySchemes": {
       "bearerAuth": {
@@ -28,50 +23,8 @@
       "name": "Auth",
       "description": "Emisión y renovación de tokens (Token Padre → Token Hijo)"
     },
-    {
-      "name": "Tipos",
-      "description": "Catálogo de tipos de bienes (Inmuebles, Vehículos, Joyas, etc.)"
-    },
-    {
-      "name": "Busqueda Unificada",
-      "description": "Búsqueda unificada y consultas generales"
-    },
-    {
-      "name": "Inmuebles",
-      "description": "Consulta de bienes inmuebles (casas, terrenos, edificios)"
-    },
-    { "name": "Vehiculos", "description": "Consulta de vehículos" },
-    {
-      "name": "Dinero y Valores",
-      "description": "Consulta de dinero en efectivo, cuentas bancarias y valores"
-    },
-    {
-      "name": "Aeronaves",
-      "description": "Consulta de aeronaves (aviones, helicópteros, etc.)"
-    },
-    {
-      "name": "Sustancias Controladas",
-      "description": "Consulta de sustancias controladas (marihuana, cocaína, etc.)"
-    },
-    {
-      "name": "Semovientes",
-      "description": "Consulta de animales (vacas, caballos, etc.)"
-    },
-    { "name": "Joyas", "description": "Consulta de bienes joyas" },
-    { "name": "Consumibles", "description": "Consulta de bienes consumibles" },
-    {
-      "name": "Embarcaciones",
-      "description": "Consulta de embarcaciones (lanchas, yates, etc.)"
-    },
-    {
-      "name": "Obras de Arte",
-      "description": "Consulta de obras de arte o piezas arqueológicas"
-    },
-    {
-      "name": "Equipos Electronicos",
-      "description": "Consulta de celulares, computadoras y accesorios"
-    },
-    { "name": "Otros Bienes", "description": "Consulta de bienes joyas" }
+    { "name": "Assets", "description": "Consulta de bienes del SIIB" },
+    { "name": "Cases", "description": "Consulta de casos/instancias del SIIB" }
   ],
   "paths": {
     "/interop/v1/auth/refresh": {
