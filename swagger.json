@@ -3,7 +3,7 @@
   "info": {
     "title": "SIIB Interoperabilidad API",
     "version": "1.0.0",
-    "description": "Prueba interoperabilidad SIIB instituciones"
+    "description": "Catalogo interoperabilidad SIIB instituciones"
   },
   "servers": [
     { "url": "https://gratuity-compactly-saddling.ngrok-free.dev", "description": "Desarrollo local" }
