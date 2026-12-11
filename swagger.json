@@ -6,7 +6,7 @@
     "description": "Prueba interoperabilidad SIIB instituciones"
   },
   "servers": [
-    { "url": "https://gratuity-compactly-saddling.ngrok-free.dev/", "description": "Desarrollo local" }
+    { "url": "https://gratuity-compactly-saddling.ngrok-free.dev", "description": "Desarrollo local" }
   ],
   "components": {
     "securitySchemes": {
