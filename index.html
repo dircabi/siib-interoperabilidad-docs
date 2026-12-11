@@ -1,20 +1,23 @@
+ 
 <!-- HTML for static distribution bundle build -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8">
-    <title>Swagger UI</title>
+    <title>SIIB - Documentación de API</title>
+
     <link rel="stylesheet" type="text/css" href="dist/swagger-ui.css" />
     <link rel="stylesheet" type="text/css" href="dist/index.css" />
     <link rel="icon" type="image/png" href="dist/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" type="image/png" href="dist/favicon-16x16.png" sizes="16x16" />
+
     <style>
-      /* 1. Ocultar el selector de servidores (dropdown gris) */
+      /* 1. Ocultar el selector de servidores */
       .swagger-ui .scheme-container .servers {
         display: none !important;
       }
-      
-      /* 2. Hacer transparente la barra del servidor para que el botón Authorize se vea limpio */
+
+      /* 2. Hacer transparente la barra del servidor */
       .swagger-ui .scheme-container {
         padding: 10px 0 !important;
         background: transparent !important;
@@ -30,8 +33,38 @@
 
   <body>
     <div id="swagger-ui"></div>
-    <script src="dist/swagger-ui-bundle.js" charset="UTF-8"> </script>
-    <script src="dist/swagger-ui-standalone-preset.js" charset="UTF-8"> </script>
-    <script src="dist/swagger-initializer.js" charset="UTF-8"> </script>
+
+    <script src="dist/swagger-ui-bundle.js" charset="UTF-8"></script>
+    <script src="dist/swagger-ui-standalone-preset.js" charset="UTF-8"></script>
+
+    <script>
+      window.onload = function () {
+        const ui = SwaggerUIBundle({
+          url: "./swagger.json",
+          dom_id: "#swagger-ui",
+
+          deepLinking: true,
+
+          presets: [
+            SwaggerUIBundle.presets.apis,
+            SwaggerUIStandalonePreset
+          ],
+
+          plugins: [
+            SwaggerUIBundle.plugins.DownloadUrl
+          ],
+
+          layout: "StandaloneLayout",
+
+          requestInterceptor: (req) => {
+            req.headers = req.headers || {};
+            req.headers["ngrok-skip-browser-warning"] = "true";
+            return req;
+          }
+        });
+
+        window.ui = ui;
+      };
+    </script>
   </body>
 </html>
