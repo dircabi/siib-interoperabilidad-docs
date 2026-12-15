@@ -3,7 +3,7 @@
   "info": {
     "title": "SIIB Interoperabilidad API",
     "version": "1.0.0",
-    "description": "Catalogo interoperabilidad SIIB instituciones"
+    "description": "Prueba interoperabilidad SIIB instituciones"
   },
   "servers": [
     { "url": "https://gratuity-compactly-saddling.ngrok-free.dev", "description": "Desarrollo local" }
@@ -23,8 +23,54 @@
       "name": "Auth",
       "description": "Emisión y renovación de tokens (Token Padre → Token Hijo)"
     },
-    { "name": "Assets", "description": "Consulta de bienes del SIIB" },
-    { "name": "Cases", "description": "Consulta de casos/instancias del SIIB" }
+    {
+      "name": "Tipos",
+      "description": "Catálogo de tipos de bienes (Inmuebles, Vehículos, Joyas, etc.)"
+    },
+    {
+      "name": "Busqueda Unificada",
+      "description": "Búsqueda unificada y consultas generales"
+    },
+    {
+      "name": "Interoperabilidad",
+      "description": "Endpoints de interoperabilidad entre instituciones"
+    },
+    {
+      "name": "Inmuebles",
+      "description": "Consulta de bienes inmuebles (casas, terrenos, edificios)"
+    },
+    { "name": "Vehiculos", "description": "Consulta de vehículos" },
+    {
+      "name": "Dinero y Valores",
+      "description": "Consulta de dinero en efectivo, cuentas bancarias y valores"
+    },
+    {
+      "name": "Aeronaves",
+      "description": "Consulta de aeronaves (aviones, helicópteros, etc.)"
+    },
+    {
+      "name": "Sustancias Controladas",
+      "description": "Consulta de sustancias controladas (marihuana, cocaína, etc.)"
+    },
+    {
+      "name": "Semovientes",
+      "description": "Consulta de animales (vacas, caballos, etc.)"
+    },
+    { "name": "Joyas", "description": "Consulta de bienes joyas" },
+    { "name": "Consumibles", "description": "Consulta de bienes consumibles" },
+    {
+      "name": "Embarcaciones",
+      "description": "Consulta de embarcaciones (lanchas, yates, etc.)"
+    },
+    {
+      "name": "Obras de Arte",
+      "description": "Consulta de obras de arte o piezas arqueológicas"
+    },
+    {
+      "name": "Equipos Electronicos",
+      "description": "Consulta de celulares, computadoras y accesorios"
+    },
+    { "name": "Otros Bienes", "description": "Consulta de bienes joyas" }
   ],
   "paths": {
     "/interop/v1/auth/refresh": {
@@ -169,6 +215,87 @@
             "description": "Datos inválidos o tipo de bien no soportado"
           },
           "401": { "description": "Token Hijo faltante o inválido" },
+          "502": { "description": "SIIB no disponible" }
+        }
+      }
+    },
+    "/interop/v1/assets/preregistro": {
+      "post": {
+        "summary": "Crea un prerregistro de caso (caso + bienes + implicados + delitos)",
+        "description": "Registra la referencia en tablas preregistro_* para conciliación sin crear bienes oficiales.",
+        "tags": ["Interoperabilidad"],
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["id_externo_caso", "payload_json"],
+                "properties": {
+                  "institucion_origen": { "type": "string", "example": "TSJ" },
+                  "id_externo_caso": {
+                    "type": "string",
+                    "example": "CASO-2026-001"
+                  },
+                  "payload_json": {
+                    "type": "object",
+                    "additionalProperties": true
+                  },
+                  "bienes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id_externo": { "type": "string" },
+                        "id_tipo_bien": { "type": "integer" },
+                        "descripcion": { "type": "string" },
+                        "cantidad": { "type": "integer" },
+                        "payload_json": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  },
+                  "implicados": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id_externo": { "type": "string" },
+                        "rol": { "type": "string" },
+                        "payload_json": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  },
+                  "delitos": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "payload_json": {
+                          "type": "object",
+                          "additionalProperties": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Preregistro creado correctamente" },
+          "400": { "description": "Faltan campos obligatorios o institución" },
+          "401": { "description": "Token Hijo faltante o inválido" },
+          "409": {
+            "description": "Ya existe un preregistro con ese id_externo_caso para esa institución"
+          },
           "502": { "description": "SIIB no disponible" }
         }
       }
